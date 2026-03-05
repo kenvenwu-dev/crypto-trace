@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTrace - 加密资产安全守护者 | USDT冻结/盗币追踪追回</title>
+    <meta name="description" content="专业提供USDT资产冻结解冻、交易所账户解封、盗币追踪追回服务。已成功处理1000+案例，值得信赖。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0D47A1;
+            --secondary: #1E88E5;
+            --accent: #00C853;
+            --bg-dark: #0A0E17;
+            --surface: #151C28;
+            --surface-light: #1E2736;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0BEC5;
+            --warning: #FF6D00;
+            --glow-blue: rgba(30, 136, 229, 0.5);
+            --glow-green: rgba(0, 200, 83, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 20% 20%, rgba(30, 136, 229, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(0, 200, 83, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 16px 0;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+        .logo-text {
+            font-size: 24px; font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        nav { display: flex; align-items: center; gap: 32px; }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        nav a:hover { color: var(--text-primary); }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+        .header-phone {
+            display: flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 24px 80px;
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+        .trust-badges { display: flex; gap: 24px; margin-bottom: 40px; }
+        .badge {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.05);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .badge-icon { font-size: 24px; }
+        .badge-text { font-size: 14px; color: var(--text-secondary); }
+        .badge-number { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--accent); }
+        .cta-buttons { display: flex; gap: 16px; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 4px 20px var(--glow-blue); } 50% { box-shadow: 0 4px 35px var(--glow-blue); } }
+        .hero-visual { position: relative; }
+        .hero-card {
+            background: rgba(21, 28, 40, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        .hero-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .hero-card-title { font-size: 18px; font-weight: 600; }
+        .status-badge {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(0, 200, 83, 0.15);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .stat-item {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .stat-icon { font-size: 32px; margin-bottom: 8px; }
+        .stat-value { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: var(--accent); }
+        .stat-label { font-size: 14px; color: var(--text-secondary); }
+        .stats-section { padding: 60px 24px; }
+        .stats-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .stat-box {
+            text-align: center;
+            padding: 32px;
+            background: rgba(21, 28, 40, 0.5);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .stat-box-icon { font-size: 48px; margin-bottom: 16px; }
+        .stat-box-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-box-label { font-size: 16px; color: var(--text-secondary); }
+        .services { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag {
+            display: inline-block;
+            background: rgba(30, 136, 229, 0.15);
+            color: var(--secondary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .section-title { font-size: 40px; font-weight: 700; margin-bottom: 16px; }
+        .section-desc { font-size: 18px; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .service-card {
+            background: rgba(21, 28, 40, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        .service-card:hover { transform: translateY(-8px); border-color: var(--glow-blue); }
+        .service-icon {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .service-title { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+        .service-desc { color: var(--text-secondary); margin-bottom: 20px; }
+        .service-features { display: flex; flex-wrap: wrap; gap: 8px; }
+        .feature-tag { background: rgba(255,255,255,0.05); padding: 6px 14px; border-radius: 20px; font-size: 13px; color: var(--text-secondary); }
+        .cases { padding: 100px 24px; }
+        .cases-container { max-width: 1200px; margin: 0 auto; }
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .case-card {
+            background: rgba(21, 28, 40, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--secondary));
+        }
+        .case-card:hover { transform: translateY(-5px); }
+        .case-type {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(0, 200, 83, 0.15);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .case-title { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+        .case-desc { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; }
+        .case-result {
+            display: flex; align-items: center; gap: 8px;
+            padding: 12px 16px;
+            background: rgba(0, 200, 83, 0.08);
+            border-radius: 12px;
+        }
+        .result-text { font-size: 14px; color: var(--accent); font-weight: 500; }
+        .contact { padding: 100px 24px; max-width: 1000px; margin: 0 auto; }
+        .contact-wrapper {
+            background: rgba(21, 28, 40, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 32px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+        }
+        .contact-info h3 { font-size: 28px; font-weight: 600; margin-bottom: 16px; }
+        .contact-info p { color: var(--text-secondary); margin-bottom: 32px; }
+        .contact-methods { display: flex; flex-direction: column; gap: 20px; }
+        .contact-method {
+            display: flex; align-items: center; gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .contact-method:hover { background: rgba(30, 136, 229, 0.1); }
+        .method-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }
+        .method-info h4 { font-size: 14px; color: var(--text-secondary); margin-bottom: 4px; }
+        .method-info p { font-size: 16px; font-weight: 600; margin: 0; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 15px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.15);
+        }
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23B0BEC5' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 18px;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-submit {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .form-submit:hover { box-shadow: 0 8px 25px var(--glow-blue); }
+        footer { padding: 48px 24px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        .footer-text { color: var(--text-secondary); font-size: 14px; }
+        .success-message {
+            display: none;
+            background: rgba(0, 200, 83, 0.15);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 16px;
+        }
+        .success-message.show { display: block; }
+        .success-icon { font-size: 48px; margin-bottom: 12px; }
+        .success-text { color: var(--accent); font-weight: 500; }
+        @media (max-width: 968px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content h1 { font-size: 40px; }
+            .hero-content p { margin: 0 auto 32px; }
+            .trust-badges, .cta-buttons { justify-content: center; }
+            .services-grid, .cases-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .stats-container { grid-template-columns: 1fr; }
+            nav { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .trust-badges, .cta-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🛡️</div>
+                <span class="logo-text">CryptoTrace</span>
+            </a>
+            <nav>
+                <a href="#hero">首页</a>
+                <a href="#cases">成功案例</a>
+                <a href="#services">服务介绍</a>
+                <a href="#contact">在线咨询</a>
+            </nav>
+            <a href="tel:14739754243" class="header-phone">📞 立即咨询</a>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>您的加密资产<br><span>安全守护专家</span></h1>
+                <p>专注USDT冻结解冻、交易所账户解封、盗币追踪追回。用专业和诚信，为您挽回损失。</p>
+                <div class="trust-badges">
+                    <div class="badge">
+                        <span class="badge-icon">✅</span>
+                        <div><div class="badge-number">1000+</div><div class="badge-text">成功案例</div></div>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">💰</span>
+                        <div><div class="badge-number">5亿+</div><div class="badge-text">累计追回</div></div>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-icon">⭐</span>
+                        <div><div class="badge-number">98%</div><div class="badge-text">成功率</div></div>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn-primary">💬 免费咨询</a>
+                    <a href="#cases" class="btn-secondary">查看案例</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-title">🔍 资产追踪状态</div>
+                        <div class="status-badge"><span class="status-dot"></span> 处理中</div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><div class="stat-icon">⏱️</div><div class="stat-value">72h</div><div class="stat-label">平均处理时间</div></div>
+                        <div class="stat-item"><div class="stat-icon">🎯</div><div class="stat-value">98%</div><div class="stat-label">追回成功率</div></div>
+                        <div class="stat-item"><div class="stat-icon">👥</div><div class="stat-value">500+</div><div class="stat-label">服务客户</div></div>
+                        <div class="stat-item"><div class="stat-icon">🛡️</div><div class="stat-value">100%</div><div class="stat-label">信息安全</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-box"><div class="stat-box-icon">🏆</div><div class="stat-box-number">1000+</div><div class="stat-box-label">成功处理案例</div></div>
+            <div class="stat-box"><div class="stat-box-icon">💎</div><div class="stat-box-number">5亿+</div><div class="stat-box-label">累计追回资产</div></div>
+            <div class="stat-box"><div class="stat-box-icon">⏰</div><div class="stat-box-number">7×24</div><div class="stat-box-label">全天服务响应</div></div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-tag">我们的服务</span>
+            <h2 class="section-title">专业解决方案</h2>
+            <p class="section-desc">为您提供全方位的加密资产安全保障服务</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3 class="service-title">USDT资产冻结/解冻</h3>
+                <p class="service-desc">专业处理USDT被冻结、钱包风控、OTC交易冻结等问题，协助您快速解冻资产。</p>
+                <div class="service-features">
+                    <span class="feature-tag">钱包风控</span>
+                    <span class="feature-tag">OTC冻结</span>
+                    <span class="feature-tag">链上追踪</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏦</div>
+                <h3 class="service-title">交易所账户解封</h3>
+                <p class="service-desc">帮助您解决交易所账户被封、提现受限、风控冻结等问题，恢复账户正常使用。</p>
+                <div class="service-features">
+                    <span class="feature-tag">账户解封</span>
+                    <span class="feature-tag">提现恢复</span>
+                    <span class="feature-tag">风控解除</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3 class="service-title">盗币追踪追回</h3>
+                <p class="service-desc">专业追踪被盗加密资产，通过链上分析、证据收集，协助您找回损失。</p>
+                <div class="service-features">
+                    <span class="feature-tag">链上分析</span>
+                    <span class="feature-tag">资金追踪</span>
+                    <span class="feature-tag">法律维权</span>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚖️</div>
+                <h3 class="service-title">法律咨询支持</h3>
+                <p class="service-desc">联合专业律师团队，提供法律咨询、诉讼支持等服务，保障您的合法权益。</p>
+                <div class="service-features">
+                    <span class="feature-tag">法律咨询</span>
+                    <span class="feature-tag">诉讼支持</span>
+                    <span class="feature-tag">跨国维权</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cases" id="cases">
+        <div class="cases-container">
+            <div class="section-header">
+                <span class="section-tag">成功案例</span>
+                <h2 class="section-title">真实案例展示</h2>
+                <p class="section-desc">以下案例均已获得客户授权公开展示（敏感信息已脱敏处理）</p>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-type"><span>💰</span> USDT冻结</div>
+                    <h3 class="case-title">OTC交易账户冻结解冻</h3>
+                    <p class="case-desc">客户在某平台进行USDT OTC交易时，账户因风控被冻结，金额约12万USDT。经过专业团队介入处理，7个工作日内成功解冻全部资产。</p>
+                    <div class="case-result"><span>✅</span><span class="result-text">已成功解冻</span></div>
+                </div>
+                <div class="case-card">
+                    <div class="case-type"><span>🏦</span> 交易所解封</div>
+                    <h3 class="case-title">交易所账户风控解封</h3>
+                    <p class="case-desc">客户交易所账户因异常操作被风控冻结，账户内有价值约50万的数字资产。团队协助准备申诉材料，3个工作日完成解封。</p>
+                    <div class="case-result"><span>✅</span><span class="result-text">已成功解封</span></div>
+                </div>
+                <div class="case-card">
+                    <div class="case-type"><span>🔓</span> 盗币追回</div>
+                    <h3 class="case-title">被盗USDT追踪追回</h3>
+                    <p class="case-desc">客户不慎点击钓鱼链接，被转走8.5万USDT。通过链上追踪和分析，锁定资金流向，协助警方成功追回全部资产。</p>
+                    <div class="case-result"><span>✅</span><span class="result-text">已成功追回</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <span class="section-tag">联系我们</span>
+            <h2 class="section-title">免费咨询</h2>
+            <p class="section-desc">填写以下信息，我们将尽快与您联系</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>联系方式</h3>
+                <p>有任何关于加密资产的问题，欢迎随时联系我们。我们提供免费咨询和评估服务。</p>
+                <div class="contact-methods">
+                    <div class="contact-method" onclick="copyWechat()">
+                        <div class="method-icon">💬</div>
+                        <div class="method-info">
+                            <h4>微信</h4>
+                            <p id="wechat-id">maoxb888</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="method-icon">📞</div>
+                        <div class="method-info">
+                            <h4>电话</h4>
+                            <p>14739754243</p>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="method-icon">⏰</div>
+                        <div class="method-info">
+                            <h4>服务时间</h4>
+                            <p>7×24 小时全年无休</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" name="name" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label>电话</label>
+                        <input type="tel" name="phone" placeholder="请输入您的电话" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>微信</label>
+                    <input type="text" name="wechat" placeholder="请输入您的微信">
+                </div>
+                <div class="form-group">
+                    <label>案件类型</label>
+                    <select name="caseType" required>
+                        <option value="">请选择案件类型</option>
+                        <option value="usdt冻结">USDT资产冻结/解冻</option>
+                        <option value="交易所解封">交易所账户解封</option>
+                        <option value="盗币追回">盗币追踪追回</option>
+                        <option value="其他">其他问题</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>案件描述</label>
+                    <textarea name="description" placeholder="请简要描述您的情况..." rows="4"></textarea>
+                </div>
+                <button type="submit" class="form-submit">📝 提交咨询</button>
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">✅</div>
+                    <div class="success-text">提交成功！我们将尽快与您联系</div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026 CryptoTrace. All rights reserved. | 专业加密资产安全保障服务</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyWechat() {
+            const wechat = 'maoxb888';
+            navigator.clipboard.writeText(wechat).then(() => {
+                alert('微信号已复制');
+            });
+        }
+        function submitForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('contactForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            console.log('提交的数据:', data);
+            document.getElementById('successMessage').classList.add('show');
+            form.reset();
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
